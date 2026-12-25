@@ -1,9 +1,11 @@
 import math as m
 
+from .constants import EXACT
+
 THRUST_CONSTANT: float = 8.54858e-06 #x500 gazebo simulation motor thrust constant
-MOTOR_VELOCITY_ARMED: float = 10.0 #x500 gazebo motor velocity when armed
+MOTOR_VELOCITY_ARMED: float = 150.0 if EXACT else 10.0 #x500 gazebo motor velocity when armed
 MAX_ROTOR_SPEED: float = 1000.0 #x500 gazebo simulation max rotor speed
-MOTOR_INPUT_SCALING: float = MAX_ROTOR_SPEED #x500 gazebo simulation motor input scaling
+MOTOR_INPUT_SCALING: float = MAX_ROTOR_SPEED - MOTOR_VELOCITY_ARMED if EXACT else MAX_ROTOR_SPEED #x500 gazebo simulation motor input scaling
 
 def get_throttle_command_from_force(collective_thrust) -> float: #Converts force to throttle command
     """ Convert the positive collective thrust force to a positive throttle command. """
