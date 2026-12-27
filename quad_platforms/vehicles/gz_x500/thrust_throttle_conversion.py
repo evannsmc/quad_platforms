@@ -11,9 +11,10 @@ def get_throttle_command_from_force(collective_thrust) -> float: #Converts force
     """ Convert the positive collective thrust force to a positive throttle command. """
     # print(f"Conv2Throttle: collective_thrust: {collective_thrust}")
     try:
-        motor_speed = m.sqrt(collective_thrust / (4.0 * THRUST_CONSTANT))
+        # Rotors cannot pull or exceed full speed: outside their range, the nearest command
+        motor_speed = m.sqrt(max(collective_thrust, 0.0) / (4.0 * THRUST_CONSTANT))
         throttle_command = (motor_speed - MOTOR_VELOCITY_ARMED) / MOTOR_INPUT_SCALING
-        return throttle_command
+        return min(max(throttle_command, 0.0), 1.0)
     except Exception as e:
         print(f"Error in sim throttle conversion: {e}")
         raise  # Raise the exception to ensure the error is handled properly
