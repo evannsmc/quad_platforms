@@ -11,6 +11,7 @@ A **support library** for the [evannsmc PX4-ROS2 control stack](https://www.evan
 <details>
 <summary><b>📖 Table of Contents</b></summary>
 
+- [The `flow-as-you-go` branch](#the-flow-as-you-go-branch)
 - [Supported Platforms](#supported-platforms)
 - [Key Features](#key-features)
 - [Usage](#usage)
@@ -21,6 +22,16 @@ A **support library** for the [evannsmc PX4-ROS2 control stack](https://www.evan
 - [License](#license)
 
 </details>
+
+## The `flow-as-you-go` branch
+
+This branch is the version used for the paper *Flow As You Go: Pontryagin Tracking for Inter-Sample Feedback in Agile MPC*.
+It contains all of `main`. Only the simulated vehicle `gz_x500` is different; the hardware platform is the same.
+
+| `gz_x500` | `main` | `flow-as-you-go` |
+|---|---|---|
+| Throttle command | a negative thrust stops the program; the throttle can leave 0 to 1 | limited to 0 to 1 |
+| Mass and thrust curve | 1.95 kg, motors from 10 rad/s (tuned values) | the same by default; with `GZ_X500_EXACT=1` in the environment, those of PX4's current Gazebo model: 2.0643 kg, motors from 150 rad/s |
 
 ## Supported Platforms
 
