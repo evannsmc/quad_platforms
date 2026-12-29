@@ -32,6 +32,7 @@ It contains all of `main`. Only the simulated vehicle `gz_x500` is different; th
 |---|---|---|
 | Throttle command | a negative thrust stops the program; the throttle can leave 0 to 1 | limited to 0 to 1 |
 | Mass and thrust curve | 1.95 kg, motors from 10 rad/s (tuned values) | the same by default; with `GZ_X500_EXACT=1` in the environment, those of PX4's current Gazebo model: 2.0643 kg, motors from 150 rad/s |
+| Wrong mass, for robustness tests | – | `GZ_X500_MASS_ERROR=10`: the controllers get a mass 1.1 times too small |
 
 ## Supported Platforms
 
